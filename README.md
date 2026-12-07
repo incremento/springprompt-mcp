@@ -2,7 +2,9 @@
 
 # Spring Prompt for your agent
 
-[Spring Prompt](https://springprompt.com) tests the prompts in your app the way you would if you had the time: on realistic inputs, across several models, with every answer checked. Your coding agent finds the prompts in your repo and sends them; Spring Prompt tells you which model passes most often and what it costs, and can improve the prompt from its failures.
+[Spring Prompt](https://springprompt.com): better prompts on cheaper models, and your agent does the setup.
+
+Your coding agent finds the prompts in your repo, writes realistic test cases on your machine (so customer data stays there) and sends them. Spring Prompt tests each prompt across several models with every answer checked, tells you which model passes most often, what each costs and whether a cheaper one would do as well, and improves the prompt from its failures: once, or over several rounds in the background.
 
 This repository holds Spring Prompt's listing and plugin files. Spring Prompt itself is a hosted service at `https://springprompt.com/mcp`, so there is nothing here to install or run.
 
@@ -57,7 +59,9 @@ The browser opens to sign in; if it doesn't, run `codex mcp login springprompt`.
 ## What to ask for
 
 - "Use Spring Prompt to test the prompts in this repo across three cheap models, with a $1 limit."
+- "Is a cheaper model good enough for this prompt?"
 - "Which models can Spring Prompt test with, and what do they cost?"
+- "Run a deeper optimisation on my last Spring Prompt test in the background."
 - "Improve the prompt from my last Spring Prompt test and test the new version on the same cases."
 - "Check this prompt change against the saved test before I merge it."
 
@@ -71,8 +75,11 @@ Loading prompts, reading results and listing tests or models are free. A test sp
 | `load_prompts` | Loads prompts, with cases and checks, for you to review | Saves prompts |
 | `run_loaded_prompt` | Tests a loaded prompt | Spends credit |
 | `test_prompt` | Tests a prompt across models | Spends credit |
+| `compare_models` | Compares about four current models on a pasted prompt, in one step | Spends credit |
+| `check_cheaper_model` | Tests the model you use beside cheaper ones and names the cheapest that holds up | Spends credit |
 | `get_test` | A test's results | No |
 | `improve_prompt` | Improves a tested prompt and tests the new version | Spends credit |
+| `evolve_prompt` | Improves a tested prompt over several rounds in the background | Spends credit |
 | `list_tests` | Recent tests | No |
 | `list_models` | The models and their prices | No |
 | `get_recommendation` | A test's recommended model | No |
@@ -81,6 +88,7 @@ Loading prompts, reading results and listing tests or models are free. A test sp
 | `rating_link` | A link for people to rate answers on their phone | Makes a link |
 | `train_judge` | Trains a judge on people's ratings | Spends credit |
 | `list_judges` | Trained judges | No |
+| `get_taste` | How well a prompt matches the owner's own passes and fails, with a link to rate more | No |
 | `score_answers` | Scores answers with a judge | Spends credit |
 | `check_change` | Checks a prompt or model change against a saved test before it is merged | Spends credit |
 | `get_check` | A check's verdict | No |
