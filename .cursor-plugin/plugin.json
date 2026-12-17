@@ -1,11 +1,12 @@
 {
   "name": "springprompt",
+  "displayName": "Spring Prompt",
   "description": "Score answers against your checks, find the right model for a prompt in your repo and review a rewrite based on failures.",
   "version": "1.2.0",
   "author": {"name": "Incremento Ltd", "email": "hello@springprompt.com"},
   "homepage": "https://springprompt.com/agents",
   "repository": "https://github.com/incremento/springprompt-mcp",
   "license": "MIT",
-  "keywords": ["prompts", "llm", "evaluation", "models", "testing"],
+  "keywords": ["mcp", "prompts", "llm", "evaluation", "models", "testing"],
   "logo": "assets/logo.png"
 }

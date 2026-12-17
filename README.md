@@ -16,13 +16,15 @@ The address is the same everywhere:
 https://springprompt.com/mcp
 ```
 
-It is a remote MCP server (Streamable HTTP) with OAuth sign-in. The first time, your agent opens a Spring Prompt page in the browser to sign in. A new email address starts a free trial with test credit; no card needed.
+It is a remote MCP server (Streamable HTTP) with OAuth sign-in. The first time, your agent opens a Spring Prompt page in the browser to sign in. Eligible new accounts receive trial credit for a first test. No card needed.
 
 **Claude:** find Spring Prompt in Claude's connector directory and choose Connect, or add a custom connector with the address above.
 
 **ChatGPT:** find Spring Prompt in ChatGPT's apps and choose Connect.
 
-**Cursor:** install Spring Prompt from the Cursor Marketplace, or add this to `.cursor/mcp.json`:
+**Cursor**
+
+Add the `springprompt` entry to `mcpServers` in `.cursor/mcp.json`. Keep any other servers you already use.
 
 ```json
 {
@@ -67,6 +69,10 @@ Or try this in chat with no repository:
 > Optimise “Reply to {{ticket}}” on 25 fictional support tickets. Check that each answer is under 40 words and never promises a refund. Spend at most $1 of my credit. Show me the model pick and a proposed rewrite. Ask before a retest.
 
 Only send material you can share. Keep customer data, API keys and secrets out of prompts, cases and checks. Your agent sends the prompt, synthetic inputs and checks to Spring Prompt. The number of models can shrink to fit the limit. The suggested rewrite is untested until you approve another run.
+
+## Check the connection without spending credit
+
+Ask “How much Spring Prompt credit do I have? Don’t run a test.” Sign in and approve the connection if prompted. Your agent should show the balance. If it cannot see Spring Prompt, check that the server is enabled and the URL ends in `/mcp`.
 
 ## What else to ask for
 
