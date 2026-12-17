@@ -2,9 +2,9 @@
 
 # Spring Prompt for your agent
 
-[Spring Prompt](https://springprompt.com): better prompts on cheaper models, and your agent does the setup.
+[Spring Prompt](https://springprompt.com) scores answers against your checks, recommends a model when the scores support a pick and suggests how to improve the prompt.
 
-Your coding agent finds the prompts in your repo, writes realistic test cases on your machine (so customer data stays there) and sends them. Spring Prompt tests each prompt across several models with every answer checked, tells you which model passes most often, what each costs and whether a cheaper one would do as well, and improves the prompt from its failures: once, or over several rounds in the background.
+Start with one prompt. For a support bot, a useful check might be “Does the reply ask for the missing order number before promising a refund?” Your report shows which answers missed the check and how much each model costs.
 
 This repository holds Spring Prompt's listing and plugin files. Spring Prompt itself is a hosted service at `https://springprompt.com/mcp`, so there is nothing here to install or run.
 
@@ -56,9 +56,20 @@ The browser opens to sign in; if it doesn't, run `codex mcp login springprompt`.
 
 **CI and servers:** make a personal key on the [keys page](https://springprompt.com/app/connect) and send it as `Authorization: Bearer <key>`. Keep it out of your repo. A key acts for your whole account, so tests it starts spend your credit.
 
-## What to ask for
+## Your first optimisation
 
-- "Use Spring Prompt to test the prompts in this repo across three cheap models, with a $1 limit."
+In your repo, ask your coding agent:
+
+> Use Spring Prompt to optimise one important prompt in this repo. Make 25 synthetic cases and 2 to 4 checks from the app’s rules. Tell me which prompt and checks you’ll send. Run one test on up to 8 eligible models within $1 of my credit. Show me the scores, model pick, a failure if any, and one proposed rewrite. Ask before retesting or editing files.
+
+Or try this in chat with no repository:
+
+> Optimise “Reply to {{ticket}}” on 25 fictional support tickets. Check that each answer is under 40 words and never promises a refund. Spend at most $1 of my credit. Show me the model pick and a proposed rewrite. Ask before a retest.
+
+Only send material you can share. Keep customer data, API keys and secrets out of prompts, cases and checks. Your agent sends the prompt, synthetic inputs and checks to Spring Prompt. The number of models can shrink to fit the limit. The suggested rewrite is untested until you approve another run.
+
+## What else to ask for
+
 - "Is a cheaper model good enough for this prompt?"
 - "Which models can Spring Prompt test with, and what do they cost?"
 - "Run a deeper optimisation on my last Spring Prompt test in the background."
@@ -74,10 +85,13 @@ Loading prompts, reading results and listing tests or models are free. A test sp
 | `get_started` | Where the account stands: credit, loaded prompts, tests so far | No |
 | `load_prompts` | Loads prompts, with cases and checks, for you to review | Saves prompts |
 | `run_loaded_prompt` | Tests a loaded prompt | Spends credit |
-| `test_prompt` | Tests a prompt across models | Spends credit |
+| `map_architecture` | Saves a map of one feature from neutral labels and dependencies | Saves a map |
+| `get_architecture` | Reads the map and its latest comparison | No |
+| `compare_architectures` | Saves paired measurements from local runs | Saves a comparison |
+| `test_prompt` | Scores answers against your checks and optionally proposes a rewrite | Spends credit |
 | `compare_models` | Compares about four current models on a pasted prompt, in one step | Spends credit |
 | `check_cheaper_model` | Tests the model you use beside cheaper ones and names the cheapest that holds up | Spends credit |
-| `get_test` | A test's results | No |
+| `get_test` | Progress, then scores, any recommendation and any proposed rewrite | No |
 | `improve_prompt` | Improves a tested prompt and tests the new version | Spends credit |
 | `evolve_prompt` | Improves a tested prompt over several rounds in the background | Spends credit |
 | `list_tests` | Recent tests | No |

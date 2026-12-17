@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.springprompt/prompt-test",
   "title": "Spring Prompt",
-  "description": "The best prompt and the best model for the job, tested and improved by your coding agent.",
+  "description": "Score answers against your checks, choose a model and improve your prompt from failures.",
   "repository": {
     "url": "https://github.com/incremento/springprompt-mcp",
     "source": "github"
   },
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://springprompt.com/agents",
   "remotes": [
     {
